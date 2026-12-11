@@ -12,7 +12,6 @@
     <h1>메인 메뉴 추천</h1>
 
     <select id="category1">
-        <option value="전체메뉴">전체메뉴</option>
         <option value="한식">한식</option>
         <option value="일식">일식</option>
         <option value="중식">중식</option>
@@ -22,39 +21,105 @@
 
     <button id="foodpick">랜덤뽑기</button>
 
-    <div id="result1"></div>
+    <div id="result1">
+        <p id="foodName"></p>
+        <img id="foodImg" src="" alt="" style="display:none;">
+    </div>
 
     <h1>후식 추천</h1>
 
     <select id="category2">
-        <option value="전체메뉴">전체메뉴</option>
         <option value="커피/음료">커피/음료</option>
         <option value="디저트">디저트</option>
     </select>
 
     <button id="dessertpick">랜덤뽑기</button>
 
-    <div id="result2"></div>
+    <div id="result2">
+        <p id="dessertName"></p>
+        <img id="dessertImg" src="" alt="" style="display:none;">
+    </div>
 
     <script>
+
+        const foodData = {
+            한식 : [
+                {name:"부대찌개", img:"images/budaejjigae.png"},
+                {name:"김치찌개", img:"images/kimchijjigae.png"},
+                {name:"비빔밥", img:"images/bibimbap.png"},
+                {name:"삼겹살", img:"images/samgyeopsal.png"}
+            ],
+            일식 : [
+                {name:"초밥", img:"images/sushi.png"},
+                {name:"라멘", img:"images/ramen.png"},
+                {name:"돈카츠", img:"images/tonkatsu.png"},
+                {name:"우동", img:"images/udon.png"}
+            ],
+            중식 : [
+                {name:"짜장면", img:"images/jajangmyeon.png"},
+                {name:"짬뽕", img:"images/jjamppong.png"},
+                {name:"마라탕", img:"images/maratang.png"},
+                {name:"탕수육", img:"images/tangsuyuk.png"}
+            ],
+            패스트푸드 : [
+                {name:"햄버거", img:"images/hamburger.png"},
+                {name:"피자", img:"images/pizza.png"},
+                {name:"치킨", img:"images/chicken.png"}
+            ]
+        };
+
+        const dessertData = {
+            "커피/음료" : [
+                {name:"아메리카노", img:"images/americano.png"},
+                {name:"카페라떼", img:"images/caffeelatte.png"},
+                {name:"딸기라떼", img:"images/strawberrylatte.png"},
+                {name:"말차라떼", img:"images/matchalatte.png"}
+            ],
+            디저트 : [
+                {name:"아이스크림", img:"images/icecream.png"},
+                {name:"소금빵", img:"images/saltbread.png"},
+                {name:"케이크", img:"images/cake.png"}
+            ]
+        }
+
         let btn1 = document.querySelector("#foodpick");
         let box1 = document.querySelector("#result1");
         
         btn1.addEventListener("click", function () {
-            alert("눌림");
-            box1.textContent = "음식 이름 + 사진 추가";
-            box1.style.color = "black";
-            box1.style.backgroundImage = "url('budaejjigae.png')";
+            alert("이 음식은 어떠신가요?");
+
+            let category = document.querySelector("#category1").value;
+            let list   = foodData[category];
+            let picked = list[Math.floor(Math.random() * list.length)];
+
+            document.querySelector("#foodName").textContent = picked.name;
+
+            let img = document.querySelector("#foodImg");
+            img.src = picked.img;
+            img.alt = picked.name;
+            img.style.display = "block";
         });
 
         let btn2 = document.querySelector("#dessertpick");
         let box2 = document.querySelector("#result2");
         
         btn2.addEventListener("click", function () {
-            alert("눌림");
-            box2.textContent = "음식 이름 + 사진 추가";
-            box2.style.color = "black";
+            alert("후식으론 이거 어떠세요?");
+            let category = document.querySelector("#category2").value;
+
+            let list   = dessertData[category];
+            let picked = list[Math.floor(Math.random() * list.length)];
+
+            document.querySelector("#dessertName").textContent = picked.name;
+
+            let img = document.querySelector("#dessertImg");
+            img.src = picked.img;
+            img.alt = picked.name;
+            img.style.display = "block";
+
         });
+
+
     </script>
 </body>
 
